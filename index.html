@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Aventura na Floresta Misteriosa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e1e1e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        #game {
+            max-width: 500px;
+            margin: auto;
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        button {
+            display: block;
+            margin: 10px auto;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div id="game">
+        <h1>Aventura na Floresta Misteriosa</h1>
+        <p id="story">Você está diante de uma floresta misteriosa. Deseja entrar ou voltar para casa?</p>
+        <div id="choices"></div>
+    </div>
+
+    <script>
+        const storyElement = document.getElementById("story");
+        const choicesElement = document.getElementById("choices");
+
+        function showStory(text, choices) {
+            storyElement.innerText = text;
+            choicesElement.innerHTML = "";
+            choices.forEach(choice => {
+                const button = document.createElement("button");
+                button.innerText = choice.text;
+                button.onclick = choice.action;
+                choicesElement.appendChild(button);
+            });
+        }
+
+        function startGame() {
+            showStory("Você está diante de uma floresta misteriosa. Deseja entrar ou voltar para casa?", [
+                { text: "Entrar", action: entrarFloresta },
+                { text: "Voltar para casa", action: voltarCasa }
+            ]);
+        }
+
+        function entrarFloresta() {
+            showStory("Você entra na floresta e encontra um caminho bifurcado. Qual você escolhe?", [
+                { text: "Caminho da esquerda", action: caminhoEsquerda },
+                { text: "Caminho da direita", action: caminhoDireita }
+            ]);
+        }
+
+        function voltarCasa() {
+            showStory("Você volta para casa e perde a chance de viver uma aventura. Fim.", [
+                { text: "Recomeçar", action: startGame }
+            ]);
+        }
+
+        function caminhoEsquerda() {
+            showStory("Você encontra um baú brilhante! Dentro há ouro e joias. Você venceu!", [
+                { text: "Jogar novamente", action: startGame }
+            ]);
+        }
+
+        function caminhoDireita() {
+            showStory("Um dragão aparece e te assusta. Você foge em segurança, mas sem tesouro.", [
+                { text: "Jogar novamente", action: startGame }
+            ]);
+        }
+
+        startGame();
+    </script>
+</body>
+</html>
